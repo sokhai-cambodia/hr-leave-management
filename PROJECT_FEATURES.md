@@ -19,6 +19,7 @@ Base URL: `http://<host>:8000` · API prefix: `/api/v1` · Auth: OAuth2 Bearer J
 | **Leave Plan Requests** | Multi-date leave request (a set of individual dates) with the same workflow; designed to consume the AI recommender's output directly |
 | **AI Recommendation Engine** | `GET /recommends/leave-plan` — trains a `RandomForestRegressor` per request on a generated yearly dataset (weekday, holiday, bridge-day, team workload, policy-driven preference score) and returns the top N recommended leave dates, where N = the user's remaining entitlement |
 | **Notifications** | In-app notifications for the leave/leave-plan submit → approve/reject lifecycle. No email — poll `GET /notifications/unread-count` for a badge, `GET /notifications/` for the list |
+| **Audit Log** | Read-only, superuser-only trail of create/update/delete/submit/approve/reject actions across the leave/team/master-data resources, written internally by `AuditService` |
 | **Utils** | Health check, transactional test email (superuser) |
 
 ### Approval rules (shared by Leave Requests & Leave Plan Requests)
@@ -370,7 +371,40 @@ approver on `.approved`/`.rejected`) and can be `null` if that user was later de
 
 ---
 
-## 15. Utils — `/api/v1/utils`
+## 15. Audit Log — `/api/v1/audit-logs`
+
+Read-only trail of mutations across the leave/team/master-data resources. Superuser-only — there is
+no create/update/delete endpoint; entries are written internally by `AuditService` as a side effect
+of the mutations they describe (create/update/delete/submit/approve/reject), not by direct client
+calls.
+
+| Method | Path | Description |
+|---|---|---|
+| GET | `/` | List audit entries, newest first. Optional `entity_type`, `action`, `actor_id`, `skip`, `limit` |
+
+**`GET /` response — `AuditLogsPublic`:**
+```json
+{
+  "data": [
+    {
+      "id": "uuid",
+      "action": "approve",
+      "entity_type": "leave_request",
+      "entity_id": "uuid",
+      "summary": "Approved Jane Doe's Annual Leave request",
+      "created_at": "2026-07-14T09:00:00",
+      "actor": { "id": "uuid", "full_name": "Jane Doe", "email": "jane@example.com" }
+    }
+  ],
+  "count": 1
+}
+```
+`actor` can be `null` if that user was later deleted (`actor_id` is a nullable, `SET NULL` foreign
+key).
+
+---
+
+## 16. Utils — `/api/v1/utils`
 
 | Method | Path | Auth | Description |
 |---|---|---|---|
@@ -379,7 +413,7 @@ approver on `.approved`/`.rejected`) and can be `null` if that user was later de
 
 ---
 
-## 16. Common Error Codes
+## 17. Common Error Codes
 
 | Status | Meaning |
 |---|---|
@@ -393,7 +427,7 @@ approver on `.approved`/`.rejected`) and can be `null` if that user was later de
 
 ---
 
-## 17. Notes for Flutter / Android Integration
+## 18. Notes for Flutter / Android Integration
 
 - Reuse the OAuth2 bearer flow as-is — no changes needed server-side for native clients.
 - An OpenAPI schema is already generated for the React frontend (see `frontend/openapi-ts.config.ts` and `scripts/generate-client.sh`); pulling `http://<host>:8000/api/v1/openapi.json` is the fastest way to generate typed Dart models instead of hand-writing them.
