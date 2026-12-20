@@ -1,0 +1,4 @@
+id,code,name,operation,value,score,description,is_active,owner_id
+f302edab-78fa-59d1-b125-8e554749de05,weekday,Long-Weekend Edge Preference,in,"[0,4]",1.0,Prefer Monday or Friday adjacent to the weekend,True,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+0f48f414-64e4-5be0-858e-333e365de433,bridge_holiday,Bridge Holiday Bonus,==,True,2.0,Boost single working days sandwiched between off-days,True,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+e33ab618-f7dd-57e5-abf3-5395f4770d99,team_workload,High Team Workload Penalty,>,35%,-2.0,Penalize days where over 35% of the team is already on leave,True,757af2c0-24b8-5d86-9b3f-0891dbdd4dad

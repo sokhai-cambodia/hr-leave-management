@@ -1,0 +1,34 @@
+{
+  "generated_at": "2026-12-20T09:09:23",
+  "seed": 42,
+  "years": [
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+  ],
+  "holiday_calendar": "Official Cambodia Public Holidays (2022\u20132026)",
+  "table_row_counts": {
+    "teams.csv": 8,
+    "users.csv": 121,
+    "leave_types.csv": 4,
+    "public_holidays.csv": 108,
+    "policies.csv": 3,
+    "leave_balances.csv": 2208,
+    "leave_requests.csv": 4710,
+    "leave_plan_requests.csv": 393,
+    "leave_plan_details.csv": 1573
+  },
+  "injected_raw_defects_for_step5_cleaning": {
+    "leave_requests_inconsistent_status_casing": 115,
+    "leave_requests_missing_submitted_at_on_decided": 65,
+    "leave_requests_inverted_date_range": 23,
+    "leave_requests_corrupt_amount_outliers": 37,
+    "leave_requests_on_weekend_or_holiday_only": 32,
+    "leave_requests_exact_duplicates": 46,
+    "leave_plan_details_duplicate_plan_dates": 30,
+    "leave_balances_invalid_taken_balance": 22,
+    "public_holidays_duplicate_dates": 2
+  }
+}

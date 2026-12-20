@@ -1,0 +1,5 @@
+id,code,name,entitlement,description,is_allow_plan,is_active,owner_id
+25b180c7-effc-551b-9949-1906300f4b07,annual,Annual Leave,18,Cambodia Labor Law standard annual paid leave (18 days/year),True,True,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+ee108889-2ee9-5923-8bfe-ffbbf593fa22,sick,Sick Leave,10,Paid medical/sick leave (not eligible for AI leave planning),False,True,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+583e2eda-563b-5d42-9fe0-167e2e2b7ba4,special,Special Leave,7,"Marriage, bereavement, and family events (Cambodia Labor Law)",False,True,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+5b744e82-290e-5996-b497-31b396a548ce,unpaid,Unpaid Leave,15,Approved unpaid personal leave,False,True,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
