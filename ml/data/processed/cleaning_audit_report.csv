@@ -1,0 +1,11 @@
+table,cleaning_step,rows_before,rows_after,delta,detail
+public_holidays,Strip whitespace & deduplicate dates,108,106,-2,Removed 2 duplicate holiday rows
+leave_plan_details,"Deduplicate (leave_plan_id, leave_date)",1573,1543,-30,Removed 30 duplicate planned dates
+leave_requests,Drop exact duplicate rows,4710,4664,-46,Removed 46 exact duplicates
+leave_requests,Normalize status casing/whitespace,4664,4664,0,Standardized 115 inconsistent status values
+leave_requests,Drop inverted date ranges (end < start),4664,4641,-23,Removed 23 corrupted inverted-date rows
+leave_requests,Drop weekend/holiday-only requests,4641,4609,-32,Removed 32 zero-working-day requests
+leave_requests,Reconcile corrupt/mismatched amount,4609,4609,0,Repaired 37 invalid/mismatched amount values using working_days
+leave_requests,Impute missing submitted_at on decided rows,4609,4609,0,Imputed 64 timestamps using median delay (0 days 06:00:00)
+leave_requests,Fill missing optional description,4609,4609,0,Filled 1030 nulls with 'Not provided'
+leave_balances,Reconcile taken_balance & compute utilization,2208,2208,0,Reconciled 40 mismatched/invalid balance rows

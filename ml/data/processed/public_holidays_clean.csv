@@ -1,0 +1,107 @@
+id,date,name,description,owner_id
+b7787225-2447-5113-b123-6764f256991c,2022-01-01,International New Year's Day,Fixed national holiday,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+2fc1aa7a-025b-5345-ad20-a09a73052294,2022-01-07,Victory over Genocide Day,Fixed national holiday,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+5b6cddd8-0212-5465-b4ae-471c7a830445,2022-03-08,International Women's Day,Fixed national holiday,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+e10d9fc6-87bf-5b77-bacf-4609d08698ea,2022-04-14,Khmer New Year (Day 1),Chaul Chnam Thmey,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+32a9fd1d-beaa-51e7-b851-44e9da192e31,2022-04-15,Khmer New Year (Day 2),Chaul Chnam Thmey,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+1f93a13f-f324-5b23-90b8-f4b65dc22bd0,2022-04-16,Khmer New Year (Day 3),Chaul Chnam Thmey,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+083af519-73fb-5523-9598-a28c791e6177,2022-05-01,International Labor Day,Fixed national holiday,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+e6ecfc07-76a8-51ed-9226-e944ef35929e,2022-05-14,King Norodom Sihamoni's Birthday,Royal fixed holiday,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+9645d0e4-ce9c-5b0d-98d8-7f0235847a94,2022-05-15,Visak Bochea Day,Buddhist lunar holiday,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+c2651d5d-9b7c-5c08-bdba-79d250a34add,2022-05-19,Royal Ploughing Ceremony,Traditional lunar holiday,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+8327e711-82e2-5dd4-bcdd-453a089fba87,2022-06-18,Queen Mother's Birthday,Royal fixed holiday,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+f051cad4-4dfd-5ce1-a4dc-9567774bb920,2022-09-24,Constitutional Day & Pchum Ben Festival (Day 1),Fixed national holiday; Ancestors' Day,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+7bccc9b1-db39-5e89-8769-bd91c9e25167,2022-09-25,Pchum Ben Festival (Day 2),Ancestors' Day,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+78aacdaf-7838-54ba-8d72-4de76129c475,2022-09-26,Pchum Ben Festival (Day 3),Ancestors' Day,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+543b534a-bb21-5b13-9e9a-30f0a37c80a1,2022-10-15,Commemoration Day of King's Father,Royal remembrance holiday,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+d3e40fa4-ea66-57b8-b68f-cdcdb015cd64,2022-10-29,King's Coronation Day,Royal fixed holiday,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+43579f5e-a295-5a03-97a8-fca212f4b980,2022-11-07,Water Festival (Day 1),Bon Om Touk,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+caf13191-45b2-5a47-be87-9b85366457a1,2022-11-08,Water Festival (Day 2),Bon Om Touk,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+146ee81a-b6d1-52ca-aeac-872a97a76a35,2022-11-09,Independence Day & Water Festival (Day 3),Fixed national holiday; Bon Om Touk,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+096ad605-2ec0-5895-ae6d-728e0cb02be9,2023-01-01,International New Year's Day,Fixed national holiday,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+e32faab5-ae9c-548c-9820-7e92fc8a4402,2023-01-07,Victory over Genocide Day,Fixed national holiday,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+5d1b50cf-f8b8-5b26-a611-34ab55c58e2a,2023-03-08,International Women's Day,Fixed national holiday,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+3dfef3aa-4476-59d9-8b1a-e6debe275dd5,2023-04-14,Khmer New Year (Day 1),Chaul Chnam Thmey,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+14716b95-7439-5fba-931c-8dccd5339597,2023-04-15,Khmer New Year (Day 2),Chaul Chnam Thmey,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+081c3125-dc0a-5853-a8d8-d87362b48f5f,2023-04-16,Khmer New Year (Day 3),Chaul Chnam Thmey,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+1bbe26f2-beac-5ad0-9776-d0f900955cc3,2023-05-01,International Labor Day,Fixed national holiday,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+273efb36-f08b-5dae-992c-43646c4755da,2023-05-04,Visak Bochea Day,Buddhist lunar holiday,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+74aed594-8bdc-5163-88bf-8b8fb83e0104,2023-05-08,Royal Ploughing Ceremony,Traditional lunar holiday,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+f86072d5-20ef-530c-8b82-3bb906b45f49,2023-05-14,King Norodom Sihamoni's Birthday,Royal fixed holiday,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+607f3fad-eba7-590d-a3ef-7e77360722c7,2023-06-18,Queen Mother's Birthday,Royal fixed holiday,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+bba5d39a-b6f7-5bf4-a153-782f77c05f64,2023-09-24,Constitutional Day,Fixed national holiday,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+71dd22c6-700f-58e0-91d9-dbff9b14c402,2023-10-13,Pchum Ben Festival (Day 1),Ancestors' Day,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+765d96b4-2f82-5d60-9e77-815840906e38,2023-10-14,Pchum Ben Festival (Day 2),Ancestors' Day,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+3283e105-c968-5537-8287-d8d287e7fa19,2023-10-15,Commemoration Day of King's Father & Pchum Ben Festival (Day 3),Royal remembrance holiday; Ancestors' Day,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+af0c5cc3-29ff-5b9b-bdf0-5a39f6e43de0,2023-10-29,King's Coronation Day,Royal fixed holiday,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+0f88cd01-e140-58c5-83a9-53476d222673,2023-11-09,Independence Day,Fixed national holiday,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+0af05f4f-2a69-5a39-918f-c8c18de399b4,2023-11-26,Water Festival (Day 1),Bon Om Touk,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+e09d2636-8990-51d5-9da2-8ad7d66443c5,2023-11-27,Water Festival (Day 2),Bon Om Touk,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+34476bf1-a344-5e82-a262-5989e39786a4,2023-11-28,Water Festival (Day 3),Bon Om Touk,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+277d28f0-7c6a-50af-8f7a-a109040c53da,2024-01-01,International New Year's Day,Fixed national holiday,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+fc979f09-307f-5afe-a1a3-ed3783f274c9,2024-01-07,Victory over Genocide Day,Fixed national holiday,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+537fa141-7a27-5c90-93cb-5b5ebaa71929,2024-03-08,International Women's Day,Fixed national holiday,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+7b8c8920-7db9-5e1c-9b65-759c91ceefb6,2024-04-13,Khmer New Year (Day 1),Chaul Chnam Thmey (Leap Year),757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+246f47cd-4140-50fa-8e9f-43b1486191f5,2024-04-14,Khmer New Year (Day 2),Chaul Chnam Thmey,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+72a0b73d-495d-5420-8fd7-296e02be77fa,2024-04-15,Khmer New Year (Day 3),Chaul Chnam Thmey,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+3efee251-f70c-51dc-9e88-99446ae0ba07,2024-04-16,Khmer New Year (Day 4),Chaul Chnam Thmey,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+754db21f-dc63-5336-b2fd-ad5ca72401a1,2024-05-01,International Labor Day,Fixed national holiday,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+e155cd0a-01eb-5b26-ae91-9994e50a3082,2024-05-14,King Norodom Sihamoni's Birthday,Royal fixed holiday,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+770dce48-343e-5cd0-96a7-982306f65843,2024-05-22,Visak Bochea Day,Buddhist lunar holiday,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+32df4d9c-b6a0-5769-8533-704d70edc34c,2024-05-26,Royal Ploughing Ceremony,Traditional lunar holiday,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+57e7387d-b866-5086-857f-c78acdc15d8e,2024-06-18,Queen Mother's Birthday,Royal fixed holiday,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+c0acb0ad-e8ce-5e41-9c74-17e5061703b0,2024-09-24,Constitutional Day,Fixed national holiday,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+4a64c6ba-043f-50f9-a16b-269966b2d38e,2024-10-01,Pchum Ben Festival (Day 1),Ancestors' Day,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+907a0281-bad2-5427-940a-c9dd0c33b1db,2024-10-02,Pchum Ben Festival (Day 2),Ancestors' Day,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+37fd4390-8b80-5980-9118-c2c0a8ceba54,2024-10-03,Pchum Ben Festival (Day 3),Ancestors' Day,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+b4384f6f-027c-5fa8-bdbb-729ae212dc6b,2024-10-15,Commemoration Day of King's Father,Royal remembrance holiday,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+21b9b618-d0a6-5f2e-aa16-113eacfaceb8,2024-10-29,King's Coronation Day,Royal fixed holiday,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+894035a9-c012-559c-b82e-0c550500a1c0,2024-11-09,Independence Day,Fixed national holiday,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+9b366145-be59-5be4-bb9d-ae0d4185e079,2024-11-14,Water Festival (Day 1),Bon Om Touk,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+d5a1ab12-e7af-5e32-a370-d25e8791e959,2024-11-15,Water Festival (Day 2),Bon Om Touk,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+4337581b-a693-5d49-a4db-c54dd081f56e,2024-11-16,Water Festival (Day 3),Bon Om Touk,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+dc44210f-a2c9-5771-a7ae-1a2c00d37a6a,2024-12-29,Peace Day in Cambodia,National Peace Day (introduced 2024),757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+863b53e5-bf8c-505c-a438-29f5a891eb34,2025-01-01,International New Year's Day,Fixed national holiday,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+283ce4fd-7040-561b-8354-ab28f3c5bd65,2025-01-07,Victory over Genocide Day,Fixed national holiday,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+069f0f6c-c636-5e2c-8a48-eefd508e9e75,2025-03-08,International Women's Day,Fixed national holiday,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+e278ec45-e986-58f7-aba9-5c2a1ebeccad,2025-04-14,Khmer New Year (Day 1),Chaul Chnam Thmey,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+9400cb47-48c7-5983-9d93-e7a90bbe208c,2025-04-15,Khmer New Year (Day 2),Chaul Chnam Thmey,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+83b7f76c-8ceb-5aa5-a8ee-cebf7cfdef7c,2025-04-16,Khmer New Year (Day 3),Chaul Chnam Thmey,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+d74e4436-6022-500b-9fd8-41ce47a11c9c,2025-05-01,International Labor Day,Fixed national holiday,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+30dc6ea7-c08d-5891-abc5-f1b041fc4111,2025-05-11,Visak Bochea Day,Buddhist lunar holiday,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+d9d12e31-9526-5e95-997c-7b8d8ad537c3,2025-05-14,King Norodom Sihamoni's Birthday,Royal fixed holiday,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+2c2980b2-7579-594b-8af8-17dd6f718985,2025-05-15,Royal Ploughing Ceremony,Traditional lunar holiday,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+687c5575-cb51-5ed9-84f3-22b7d2bb5d43,2025-06-18,Queen Mother's Birthday,Royal fixed holiday,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+a5d1cfdb-c25e-5454-baf7-281d60667e79,2025-09-21,Pchum Ben Festival (Day 1),Ancestors' Day,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+845233e7-aafd-5544-9d19-e3f886c8ba30,2025-09-22,Pchum Ben Festival (Day 2),Ancestors' Day,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+82b1f5e3-72b6-5686-ac62-227bd838fb6f,2025-09-23,Pchum Ben Festival (Day 3),Ancestors' Day,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+c400d607-40ca-507c-8ca8-b142be5fd4ce,2025-09-24,Constitutional Day,Fixed national holiday,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+28547b08-522e-56a8-963a-8c1013e4e832,2025-10-15,Commemoration Day of King's Father,Royal remembrance holiday,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+7059d91a-141c-524c-b19c-9b0478b0f99a,2025-10-29,King's Coronation Day,Royal fixed holiday,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+f30830e7-ca06-5e4f-9a76-a296bf9e32bf,2025-11-04,Water Festival (Day 1),Bon Om Touk,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+81094349-8692-5ad9-b30e-c40f88400399,2025-11-05,Water Festival (Day 2),Bon Om Touk,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+dc680d3b-d513-58f9-9cf4-fa8e8334b5dc,2025-11-06,Water Festival (Day 3),Bon Om Touk,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+72442754-8b58-5b82-af31-0700bbf30cd1,2025-11-09,Independence Day,Fixed national holiday,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+237835cb-cdee-5e64-abc7-8f0911ab52ee,2025-12-29,Peace Day in Cambodia,National Peace Day,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+d7bd6f04-c17a-5d07-86af-8cf39b080fc6,2026-01-01,International New Year's Day,Fixed national holiday,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+df5afcca-990f-5d36-ad43-fda283221779,2026-01-07,Victory over Genocide Day,Fixed national holiday,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+3cc0b08d-6b66-5a60-85a3-03c6c5d18335,2026-03-08,International Women's Day,Fixed national holiday,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+c476724e-a2e3-5036-affc-050a3714a915,2026-04-14,Khmer New Year (Day 1),Chaul Chnam Thmey,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+fec3a588-c4bb-519a-a1b4-6946e3ca7c13,2026-04-15,Khmer New Year (Day 2),Chaul Chnam Thmey,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+c71e17fb-8b15-5430-925b-d3b13c0c64c9,2026-04-16,Khmer New Year (Day 3),Chaul Chnam Thmey,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+3b6cab72-76fd-56ed-9ea6-63467982bd7f,2026-04-30,Visak Bochea Day,Buddhist lunar holiday,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+8b5fdd15-933b-5e96-9122-c0d71e335049,2026-05-01,International Labor Day,Fixed national holiday,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+894782bb-6d6a-52c7-8d33-0bca2d52a4c8,2026-05-04,Royal Ploughing Ceremony,Traditional lunar holiday,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+b188e11b-cefa-5117-b59f-7c90e3594771,2026-05-14,King Norodom Sihamoni's Birthday,Royal fixed holiday,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+948822e9-7485-55d0-b156-b23996f9ad5e,2026-06-18,Queen Mother's Birthday,Royal fixed holiday,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+1af66fb4-f4b2-5f1a-972c-faba61dbb390,2026-09-24,Constitutional Day,Fixed national holiday,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+40819064-7eee-5e0c-b08d-ded6f5ffdbad,2026-10-09,Pchum Ben Festival (Day 1),Ancestors' Day,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+2a7f7109-84f1-5a77-9f5e-db326dd693c5,2026-10-10,Pchum Ben Festival (Day 2),Ancestors' Day,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+0bac5795-a8f4-53ef-a902-9e81b417811f,2026-10-11,Pchum Ben Festival (Day 3),Ancestors' Day,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+a2e0f298-00cd-5e55-93bf-9ba11b998f21,2026-10-15,Commemoration Day of King's Father,Royal remembrance holiday,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+d61f6f89-d7e8-56f5-ba0e-263a494ccb28,2026-10-29,King's Coronation Day,Royal fixed holiday,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+89026efd-7c72-5565-9cf4-1c825b52cc6c,2026-11-09,Independence Day,Fixed national holiday,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+baccb14d-fcae-5c58-921e-372fd1a6249c,2026-11-23,Water Festival (Day 1),Bon Om Touk,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+d2f09d86-da1d-5dcf-9fb0-9fd7e071a599,2026-11-24,Water Festival (Day 2),Bon Om Touk,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+5b7c5609-2b80-5d38-a3e7-406c059ebf4d,2026-11-25,Water Festival (Day 3),Bon Om Touk,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
+c3005231-e7f5-5abd-972d-a4dee699f025,2026-12-29,Peace Day in Cambodia,National Peace Day,757af2c0-24b8-5d86-9b3f-0891dbdd4dad
