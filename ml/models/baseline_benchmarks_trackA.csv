@@ -1,0 +1,8 @@
+Model,Val_RMSE,Val_R2,Test_MAE,Test_RMSE,Test_R2,Overlap@18,NDCG@18,AvgTrueScore@18
+Ridge Regression,5.842,0.7863,4.626,5.839,0.7962,0.5764,0.9641,80.89
+GradientBoostingRegressor,5.973,0.7766,4.756,6.047,0.7814,0.5694,0.9606,80.64
+HistGradientBoostingRegressor,6.029,0.7724,4.795,6.089,0.7784,0.5556,0.9601,80.49
+RandomForestRegressor,6.132,0.7646,4.862,6.225,0.7684,0.5625,0.9589,80.27
+DecisionTreeRegressor,6.474,0.7375,5.123,6.635,0.7369,0.5486,0.9507,79.69
+DummyRegressor (Mean),12.638,-0.0001,10.599,12.937,-0.0004,0.1181,0.7587,61.87
+Legacy 2-Feature RF (Original App),16.932,-0.7951,14.566,17.0,-0.7275,0.1458,0.6686,59.55

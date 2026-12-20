@@ -1,0 +1,48 @@
+{
+  "trained_at": "2026-12-20T09:25:39",
+  "train_val_years": [
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "holdout_test_year": 2026,
+  "track_a": {
+    "winner": "Tuned GradientBoostingRegressor",
+    "best_params": {
+      "model__subsample": 0.75,
+      "model__n_estimators": 350,
+      "model__min_samples_leaf": 20,
+      "model__max_depth": 3,
+      "model__learning_rate": 0.02
+    },
+    "test_rmse": 5.969,
+    "test_mae": 4.706,
+    "test_r2": 0.787,
+    "ndcg_at_18": 0.9607,
+    "overlap_at_18": 0.5694,
+    "legacy_rmse": 17.0,
+    "rmse_improvement_pct_vs_legacy": 64.89
+  },
+  "track_b": {
+    "winner": "Tuned RandomForestClassifier",
+    "best_params": {
+      "model__n_estimators": 200,
+      "model__min_samples_leaf": 18,
+      "model__max_features": "sqrt",
+      "model__max_depth": 10
+    },
+    "optimal_approval_threshold": 0.51,
+    "metrics_at_optimal_threshold": {
+      "Configuration": "Tuned RandomForestClassifier (Opt th=0.51)",
+      "Threshold": 0.51,
+      "Test_ROC_AUC": 0.7383,
+      "Test_PR_AUC_Rej": 0.4509,
+      "Test_F1_Rej": 0.4398,
+      "Test_Recall_Rej": 0.7006,
+      "Test_Prec_Rej": 0.3205,
+      "Test_Bal_Acc": 0.6749,
+      "Test_Acc": 0.659
+    }
+  }
+}
