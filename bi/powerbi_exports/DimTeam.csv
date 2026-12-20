@@ -1,0 +1,9 @@
+team_id,team_name,description,team_owner_id,coverage_strictness,peak_months,is_active,headcount
+e93f89fb-7afc-5541-b45c-4e514d795986,Engineering,"Core backend, frontend & mobile engineering",40b55f9f-1e92-5fc4-a389-057ddefd18e1,0.72,"3,6,9,11",True,22
+b439938e-871c-5ff7-afed-d97fbf406b59,Product & Design,Product management and UX/UI design,fe880d69-8e3c-5a64-a8c1-566ec6bfbff4,0.58,"2,5,8,11",True,12
+5c6d4d04-737e-50a7-a9ba-84c1f4530399,Data & Analytics,"Data science, BI, and ML engineering",738d7cbb-897b-5d95-a95d-f0db46ba1823,0.65,"1,6,12",True,12
+8fcf94bc-e6ec-5b02-9b03-9b8fc220606c,Sales & Growth,"B2B sales, partnerships, and marketing",d010d197-f8a4-545e-bbf2-43c267731c01,0.85,"3,6,9,12",True,18
+71fda049-1d8a-5134-a661-0e8eec99ec6e,Customer Operations,24/7 customer support & onboarding,83b70aa5-4e56-5d0c-90e3-5d15f67f3f7f,0.92,"4,10,11,12",True,20
+cb67829f-6769-5730-8cb6-2a492edb9820,Finance & Accounting,"Payroll, tax, audit, and FP&A",6b21a111-e74e-54da-9e10-8a6add0c0da9,0.9,"1,4,12",True,12
+6cf5c3f0-5efd-5e02-ba03-2a642a73f65d,Human Resources,"Talent acquisition, HR ops & L&D",153480d9-fe24-5627-8411-564973ba1c8b,0.55,"1,7,12",True,10
+80860474-4831-5285-8d02-df767abf231a,IT Infrastructure,"Cloud DevOps, security, and internal IT",75fc87a4-168d-5515-bf73-98593dcca023,0.8,"5,8,11",True,14
