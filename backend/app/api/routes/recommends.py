@@ -1,29 +1,47 @@
 import ast
-import pandas as pd
-from sklearn.ensemble import RandomForestRegressor
-
+from datetime import datetime
 from typing import Any
+
+import numpy as np
+import pandas as pd
 from fastapi import APIRouter, HTTPException, Query
+from sklearn.ensemble import GradientBoostingRegressor
+from sqlmodel import func, select
 
 from app.api.deps import CurrentUser, SessionDep
-from app.models import LeaveRecommendations
-from app.models import User
-from app.leave_models.leave_policy_model import Policy
-from app.leave_models.public_holiday_model import PublicHoliday
-from app.leave_models.leave_plan_request_model import LeavePlanDetail, LeavePlanRequest
-from app.leave_models.leave_type_model import LeaveType
 from app.leave_models.leave_balance_model import LeaveBalance
-from sqlmodel import select, func
-from datetime import datetime
+from app.leave_models.leave_plan_request_model import LeavePlanDetail, LeavePlanRequest
+from app.leave_models.leave_policy_model import Policy
+from app.leave_models.leave_request_model import LeaveRequest
+from app.leave_models.leave_type_model import LeaveType
+from app.leave_models.public_holiday_model import PublicHoliday
+from app.models import LeaveRecommendations, User
+
+RECOMMEND_FEATURE_COLS = [
+    "day_of_year",
+    "month",
+    "weekday",
+    "sin_day_of_year",
+    "cos_day_of_year",
+    "is_mon_or_fri",
+    "bridge_holiday_int",
+    "days_to_next_holiday",
+    "days_since_prev_holiday",
+    "inv_holiday_distance",
+    "long_weekend_gain",
+    "team_workload",
+    "team_workload_ratio",
+    "rolling_7d_workload_ratio",
+]
 
 
 class RecommendLeavePlanRouter:
-    def __init__(self):
+    def __init__(self) -> None:
         self.router = APIRouter(
             prefix="/recommends",
-            tags=["recommends"]
+            tags=["recommends"],
         )
-        
+
         self.router.add_api_route(
             "/leave-plan",
             self.recommend_leave_plan,
@@ -38,200 +56,361 @@ class RecommendLeavePlanRouter:
         self,
         session: SessionDep,
         current_user: CurrentUser,
-        year: int = Query(default=datetime.now().year, description="Year to generate leave recommendations")
+        year: int | None = Query(
+            default=None,
+            description="Year to generate leave recommendations",
+        ),
     ) -> Any:
         """
-        Retrieve items.
+        Generate AI-ranked working-day leave recommendations for the caller's
+        remaining plannable leave balance.
         """
-        self.year = year
-        self.current_user = current_user
-        leave_type_id, leave_entitlement = self.get_leave_type_with_balance(session=session)
-        data = self.generate_leave_data(session=session)
-        _, data = self.train_leave_model(data)
-        recommendations = self.recommend_leave_days(data, leave_entitlement=leave_entitlement)
-        response_list = self.format_recommendations_for_response(recommendations)
-        
-        return LeaveRecommendations(
-            data=response_list, 
-            leave_type_id=leave_type_id, 
-            year=self.year
+        target_year = year or datetime.now().year
+        leave_type_id, leave_entitlement = self.get_leave_type_with_balance(
+            session=session, current_user=current_user, year=target_year
         )
-    
+        data = self.generate_leave_data(
+            session=session, current_user=current_user, year=target_year
+        )
+        _, scored_workdays = self.train_leave_model(data)
+        recommendations = self.recommend_leave_days(
+            scored_workdays, leave_entitlement=int(leave_entitlement)
+        )
+        response_list = self.format_recommendations_for_response(recommendations)
+
+        return LeaveRecommendations(
+            data=response_list,
+            leave_type_id=leave_type_id,
+            year=target_year,
+        )
+
     # ---------------------------
     # Helper methods
     # ---------------------------
-
-    def get_leave_type_with_balance(self, session):
-        statement = select(LeaveType).where((LeaveType.is_active == True) & (LeaveType.is_allow_plan == True))
+    def get_leave_type_with_balance(
+        self, session: SessionDep, current_user: CurrentUser, year: int
+    ) -> tuple[Any, float]:
+        statement = select(LeaveType).where(
+            (LeaveType.is_active == True) & (LeaveType.is_allow_plan == True)  # noqa: E712
+        )
         leave_type = session.exec(statement).first()
 
         if not leave_type:
-            raise HTTPException(status_code=404, detail="No leave type found that is allowed for leave planning.")
-        
-        # Query LeaveBalance 
+            raise HTTPException(
+                status_code=404,
+                detail="No leave type found that is allowed for leave planning.",
+            )
+
         balance_statement = select(LeaveBalance).where(
-            (LeaveBalance.leave_type_id == leave_type.id) &
-            (LeaveBalance.owner_id == self.current_user.id) &
-            (LeaveBalance.year == str(self.year))
+            (LeaveBalance.leave_type_id == leave_type.id)
+            & (LeaveBalance.owner_id == current_user.id)
+            & (LeaveBalance.year == str(year))
         )
         leave_balance = session.exec(balance_statement).first()
         available_balance = leave_balance.available_balance if leave_balance else 0
-        
-        if available_balance == 0:
-            raise HTTPException(status_code=404, detail="No remaining leave balance available to create a leave plan.")
-        
+
+        if available_balance <= 0:
+            raise HTTPException(
+                status_code=404,
+                detail="No remaining leave balance available to create a leave plan.",
+            )
+
         return leave_type.id, available_balance
 
-    def format_recommendations_for_response(self, recommendations):
+    def format_recommendations_for_response(
+        self, recommendations: pd.DataFrame
+    ) -> list[dict[str, Any]]:
         """
         Convert a DataFrame of recommended leave days to a list of dicts
-        matching the Pydantic response model.
+        matching the LeaveRecommendation Pydantic response model.
         """
-
-        # Select only relevant columns
-        response_df = recommendations[["date", "bridge_holiday", "team_workload", "preference_score", "predicted_score"]]
-
-        # Rename columns to match Pydantic model
-        response_df = response_df.rename(columns={"date": "leave_date"})
-
-        # Convert to list of dicts for Pydantic
-        response_list = response_df.to_dict(orient="records")
-        return response_list
-    
-    def get_holidays(self, data, session):
-        # public_holidays = ["2025-01-01", "2025-01-14", "2025-01-07"]
-        statement = select(PublicHoliday.date).where(PublicHoliday.date.like(f"{self.year}-%"))
-        results = session.exec(statement)
-        public_holidays = results.all()
-
-        holidays = pd.to_datetime(public_holidays)
-        data["is_holiday"] = data["date"].isin(holidays) | data["weekday"].isin([5,6])
-        return data
-
-    def find_bridge_days(self, data):
-        data = data.sort_values("date").reset_index(drop=True)
-        bridge_day = []
-        for i in range(len(data)):
-            if data.loc[i, "is_holiday"]:
-                bridge_day.append(False)
-            elif (i > 0 and data.loc[i-1, "is_holiday"]) and (i < len(data)-1 and data.loc[i+1, "is_holiday"]):
-                bridge_day.append(True)
-            else:
-                bridge_day.append(False)
-        data["bridge_holiday"] = bridge_day
-        return data
-
-    def set_total_team(self, session):
-        statement = select(func.count()).select_from(User).where(User.team_id == self.current_user.team_id)
-        self.total_team = session.exec(statement).one()
-    
-    def get_team_workloads(self, data, session):
-        self.set_total_team(session)
-        statement = select(
-            LeavePlanDetail.leave_date,
-            func.count(LeavePlanDetail.id).label("total_leave_days")
-        ).join(
-            LeavePlanRequest,
-            LeavePlanDetail.leave_plan_id == LeavePlanRequest.id
-        ).where(
-            (LeavePlanRequest.team_id == self.current_user.team_id) &
-            (LeavePlanRequest.year == str(self.year))  # filter by year
-        ).group_by(
-            LeavePlanDetail.leave_date
-        ).order_by(
-            LeavePlanDetail.leave_date
+        response_df = recommendations[
+            [
+                "date",
+                "bridge_holiday",
+                "team_workload",
+                "preference_score",
+                "predicted_score",
+            ]
+        ].copy()
+        response_df["date"] = pd.to_datetime(response_df["date"]).dt.date
+        response_df["bridge_holiday"] = response_df["bridge_holiday"].astype(bool)
+        response_df["team_workload"] = response_df["team_workload"].astype(int)
+        response_df["preference_score"] = (
+            response_df["preference_score"].round().astype(int)
         )
-        results = session.exec(statement).all()
+        response_df["predicted_score"] = response_df["predicted_score"].round(4)
+        response_df = response_df.rename(columns={"date": "leave_date"})
+        return response_df.to_dict(orient="records")
 
-        team_workload_dict = {
-            date_obj.strftime("%Y-%m-%d"): count
-            for date_obj, count in results
-        }
-        team_workload_dict = {pd.to_datetime(k): v for k, v in team_workload_dict.items()}
-        data["team_workload"] = data["date"].map(team_workload_dict).fillna(data["team_workload"])
-        return data
+    def get_holidays(
+        self, data: pd.DataFrame, session: SessionDep, year: int
+    ) -> pd.DataFrame:
+        statement = select(PublicHoliday.date).where(
+            PublicHoliday.date.like(f"{year}-%")
+        )
+        public_holidays = session.exec(statement).all()
+        return self.apply_holiday_flags(data, public_holidays)
 
-    def set_recommend_policy(self, data, session):
-        # dynamic policies
-        # policies = [    
-        #     {"code": "weekday", "operation": "in", "value": "[0,4]", "score": 1},
-        #     {"code": "bridge_holiday", "operation": "==", "value": "True", "score": 2},
-        #     {"code": "team_workload", "operation": ">", "value": "50%", "score": -2},
-        # ]
-        statement = select(Policy).where(Policy.is_active==True)
+    @staticmethod
+    def apply_holiday_flags(
+        data: pd.DataFrame, public_holidays: list[str]
+    ) -> pd.DataFrame:
+        out = data.copy()
+        holidays = pd.to_datetime(public_holidays) if public_holidays else pd.DatetimeIndex([])
+        out["is_public_holiday"] = out["date"].isin(holidays)
+        out["is_holiday"] = out["is_public_holiday"] | out["weekday"].isin([5, 6])
+        return out
+
+    @staticmethod
+    def find_bridge_days_and_proximity(data: pd.DataFrame) -> pd.DataFrame:
+        """
+        Compute bridge_holiday, distance to nearest public holiday, and
+        long_weekend_gain (contiguous off-days unlocked by taking this day).
+        """
+        out = data.sort_values("date").reset_index(drop=True)
+        n = len(out)
+        off = out["is_holiday"].to_numpy(dtype=bool)
+        pub = out["is_public_holiday"].to_numpy(dtype=bool)
+
+        bridge_day = np.zeros(n, dtype=bool)
+        long_weekend_gain = np.ones(n, dtype=int)
+        days_to_next = np.full(n, 60, dtype=int)
+        days_since_prev = np.full(n, 60, dtype=int)
+
+        pub_idx = np.where(pub)[0]
+        for i in range(n):
+            if len(pub_idx) > 0:
+                next_h = pub_idx[pub_idx >= i]
+                prev_h = pub_idx[pub_idx <= i]
+                if len(next_h) > 0:
+                    days_to_next[i] = min(60, int(next_h[0] - i))
+                if len(prev_h) > 0:
+                    days_since_prev[i] = min(60, int(i - prev_h[-1]))
+
+            if not off[i]:
+                if i > 0 and i < n - 1 and off[i - 1] and off[i + 1]:
+                    bridge_day[i] = True
+                left = 0
+                j = i - 1
+                while j >= 0 and off[j]:
+                    left += 1
+                    j -= 1
+                right = 0
+                j = i + 1
+                while j < n and off[j]:
+                    right += 1
+                    j += 1
+                long_weekend_gain[i] = 1 + left + right
+
+        out["bridge_holiday"] = bridge_day
+        out["bridge_holiday_int"] = bridge_day.astype(int)
+        out["days_to_next_holiday"] = days_to_next
+        out["days_since_prev_holiday"] = days_since_prev
+        min_dist = np.minimum(days_to_next, days_since_prev)
+        out["inv_holiday_distance"] = 1.0 / (1.0 + min_dist)
+        out["long_weekend_gain"] = long_weekend_gain
+        return out
+
+    def get_total_team(self, session: SessionDep, current_user: CurrentUser) -> int:
+        if not current_user.team_id:
+            return 1
+        statement = (
+            select(func.count())
+            .select_from(User)
+            .where(User.team_id == current_user.team_id)
+        )
+        return max(1, int(session.exec(statement).one()))
+
+    def get_team_workloads(
+        self,
+        data: pd.DataFrame,
+        session: SessionDep,
+        current_user: CurrentUser,
+        year: int,
+    ) -> tuple[pd.DataFrame, int]:
+        total_team = self.get_total_team(session=session, current_user=current_user)
+        out = data.copy()
+
+        if not current_user.team_id:
+            out["team_workload"] = 0
+            out["team_workload_ratio"] = 0.0
+            out["rolling_7d_workload_ratio"] = 0.0
+            return out, total_team
+
+        workload_counts: dict[pd.Timestamp, int] = {}
+
+        # 1. Approved LeavePlanDetail dates for this team & year
+        plan_stmt = (
+            select(
+                LeavePlanDetail.leave_date,
+                func.count(LeavePlanDetail.id).label("total_leave_days"),
+            )
+            .join(
+                LeavePlanRequest,
+                LeavePlanDetail.leave_plan_id == LeavePlanRequest.id,
+            )
+            .where(
+                (LeavePlanRequest.team_id == current_user.team_id)
+                & (LeavePlanRequest.year == str(year))
+                & (LeavePlanRequest.status == "approved")
+            )
+            .group_by(LeavePlanDetail.leave_date)
+        )
+        for date_obj, count in session.exec(plan_stmt).all():
+            ts = pd.Timestamp(date_obj)
+            workload_counts[ts] = workload_counts.get(ts, 0) + int(count)
+
+        # 2. Approved single-range LeaveRequest spans for this team & year
+        req_stmt = select(LeaveRequest.start_date, LeaveRequest.end_date).where(
+            (LeaveRequest.team_id == current_user.team_id)
+            & (LeaveRequest.year == str(year))
+            & (LeaveRequest.status == "approved")
+        )
+        for start_d, end_d in session.exec(req_stmt).all():
+            for d in pd.date_range(start_d, end_d, freq="D"):
+                ts = pd.Timestamp(d)
+                workload_counts[ts] = workload_counts.get(ts, 0) + 1
+
+        out["team_workload"] = (
+            out["date"].map(workload_counts).fillna(0).astype(int)
+        )
+        out["team_workload_ratio"] = out["team_workload"] / float(total_team)
+        out["rolling_7d_workload_ratio"] = (
+            out["team_workload_ratio"]
+            .rolling(window=7, min_periods=1)
+            .mean()
+            .shift(1)
+            .fillna(0.0)
+        )
+        return out, total_team
+
+    def set_recommend_policy(
+        self, data: pd.DataFrame, session: SessionDep, total_team: int
+    ) -> pd.DataFrame:
+        statement = select(Policy).where(Policy.is_active == True)  # noqa: E712
         policies = session.exec(statement).all()
+        return self.apply_policies(data, policies, total_team=total_team)
 
-        # Initialize score column
-        data["preference_score"] = 0
+    @staticmethod
+    def apply_policies(
+        data: pd.DataFrame, policies: list[Any], total_team: int
+    ) -> pd.DataFrame:
+        out = data.copy()
+        out["preference_score"] = 0
 
-        # Apply each policy dynamically
         for p in policies:
             col = p.code
+            if col not in out.columns:
+                continue
             op = p.operation
-            val = p.value
-            score = int(p.score)
+            val: Any = p.value
+            score = int(p.score or 0)
 
-            # Convert value string safely
             try:
-                if col == "team_workload" and val.endswith("%"):
-                    val = self.total_team * float(val.strip("%")) / 100
-                val = ast.literal_eval(val)
+                if col == "team_workload" and isinstance(val, str) and val.endswith("%"):
+                    val = total_team * float(val.strip("%")) / 100.0
+                elif isinstance(val, str):
+                    val = ast.literal_eval(val)
             except (ValueError, SyntaxError):
-                pass  # leave as string or number        
+                pass
 
-            # Apply condition dynamically
             if op == "in":
-                if isinstance(val, list):
-                    mask = data[col].isin(val)
-                else:
-                    mask = data[col] == val
+                mask = out[col].isin(val) if isinstance(val, list) else out[col] == val
             elif op == ">":
-                mask = data[col] > float(val)
+                mask = out[col] > float(val)
             elif op == "<":
-                mask = data[col] < float(val)
+                mask = out[col] < float(val)
             elif op == ">=":
-                mask = data[col] >= float(val)
+                mask = out[col] >= float(val)
             elif op == "<=":
-                mask = data[col] <= float(val)
+                mask = out[col] <= float(val)
             elif op == "==":
-                mask = data[col] == val
+                mask = out[col] == val
             else:
-                continue  # unknown operation, skip
+                continue
 
-            # Add or subtract score
-            data.loc[mask, "preference_score"] += score
+            out.loc[mask, "preference_score"] += score
+        return out
+
+    @staticmethod
+    def add_calendar_features(data: pd.DataFrame) -> pd.DataFrame:
+        out = data.copy()
+        out["month"] = out["date"].dt.month
+        out["sin_day_of_year"] = np.sin(2.0 * np.pi * out["day_of_year"] / 365.25)
+        out["cos_day_of_year"] = np.cos(2.0 * np.pi * out["day_of_year"] / 365.25)
+        out["is_mon_or_fri"] = out["weekday"].isin([0, 4]).astype(int)
+        return out
+
+    def generate_leave_data(
+        self, session: SessionDep, current_user: CurrentUser, year: int
+    ) -> pd.DataFrame:
+        days = pd.date_range(f"{year}-01-01", f"{year}-12-31", freq="D")
+        data = pd.DataFrame(
+            {
+                "day_of_year": days.dayofyear,
+                "date": days,
+                "weekday": days.day_of_week,
+                "team_workload": 0,
+            }
+        )
+        data = self.get_holidays(data=data, session=session, year=year)
+        data = self.find_bridge_days_and_proximity(data)
+        data = self.add_calendar_features(data)
+        data, total_team = self.get_team_workloads(
+            data=data, session=session, current_user=current_user, year=year
+        )
+        data = self.set_recommend_policy(
+            data=data, session=session, total_team=total_team
+        )
         return data
 
-    def generate_leave_data(self, session):
-        days = pd.date_range(f"{self.year}-01-01", periods=365)
-        data = pd.DataFrame({
-            "day_of_year": days.dayofyear,
-            "date": days,
-            "weekday": days.weekday,
-            "team_workload": 0,
-        })
-        data = self.get_holidays(data=data, session=session)
-        data = self.find_bridge_days(data)
-        data = self.get_team_workloads(data=data, session=session)
-        data = self.set_recommend_policy(data=data, session=session)
-        return data
+    def train_leave_model(
+        self, data: pd.DataFrame
+    ) -> tuple[GradientBoostingRegressor, pd.DataFrame]:
+        """
+        Train the tuned GradientBoostingRegressor strictly on working days
+        (`is_holiday == False`) using engineered calendar, holiday-proximity,
+        and team-workload features.
+        """
+        workdays = data[~data["is_holiday"]].copy().reset_index(drop=True)
+        if workdays.empty:
+            return GradientBoostingRegressor(random_state=42), workdays
 
-    def train_leave_model(self, data):
-        X = data[["day_of_year", "team_workload"]]
-        y = data["preference_score"]
-        model = RandomForestRegressor(n_estimators=50, random_state=42)
+        X = workdays[RECOMMEND_FEATURE_COLS]
+        # Combine active policy preference_score with continuous holiday-leverage
+        # and workload tie-breaking signal so recommendations rank smoothly
+        y = (
+            workdays["preference_score"].astype(float)
+            + 0.25 * (workdays["long_weekend_gain"] - 1)
+            - 1.5 * workdays["team_workload_ratio"]
+            - 0.5 * workdays["rolling_7d_workload_ratio"]
+        )
+
+        model = GradientBoostingRegressor(
+            n_estimators=150,
+            learning_rate=0.04,
+            max_depth=3,
+            min_samples_leaf=5,
+            subsample=0.85,
+            random_state=42,
+        )
         model.fit(X, y)
-        data["predicted_score"] = model.predict(X)
-        return model, data
+        workdays["predicted_score"] = model.predict(X)
+        return model, workdays
 
-    def recommend_leave_days(self, data, leave_entitlement=18):
-        selected_days = []
-        sorted_data = data.sort_values("predicted_score", ascending=False)
-        for _, row in sorted_data.iterrows():
-            selected_days.append(row.day_of_year)
-            if len(selected_days) == leave_entitlement:
-                break
-        recommendations = data[data.day_of_year.isin(selected_days)].sort_values("day_of_year")
-        return recommendations
+    @staticmethod
+    def recommend_leave_days(
+        data: pd.DataFrame, leave_entitlement: int = 18
+    ) -> pd.DataFrame:
+        """Select top-N working days by predicted_score, returned chronologically."""
+        if data.empty or leave_entitlement <= 0:
+            return data.iloc[0:0].copy()
+
+        candidates = data[~data["is_holiday"]].copy() if "is_holiday" in data.columns else data.copy()
+        n_select = min(int(leave_entitlement), len(candidates))
+        top_days = candidates.nlargest(n_select, "predicted_score")
+        return top_days.sort_values("day_of_year").reset_index(drop=True)
+
 
 router = RecommendLeavePlanRouter().router
