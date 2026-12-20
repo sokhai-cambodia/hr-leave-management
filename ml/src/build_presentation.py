@@ -632,44 +632,47 @@ def build_deck() -> Path:
     add_footer(s12, 12)
 
     # ------------------------------------------------------------------
-    # Slide 13: Step 12 — Power BI Dashboard Blueprint
+    # Slide 13: Step 12 — Power BI Dashboard Blueprint (with 3 Live Renders)
     # ------------------------------------------------------------------
     s13 = prs.slides.add_slide(blank)
-    add_header(s13, "STEP 12 • POWER BI", "Power BI Star Schema & 3-Page Executive Dashboard", "7 export tables in bi/powerbi_exports/ + DAX measure catalog in bi/POWERBI_DASHBOARD_GUIDE.md")
+    add_header(s13, "STEP 12 • POWER BI", "Power BI Star Schema & 3-Page Executive Dashboard", "Rendered directly from bi/powerbi_exports/ (interactive companion: bi/HR_Leave_Analytics_Dashboard.html)")
+
+    prev_dir = ROOT_DIR / "bi" / "dashboard_previews"
+    previews = [
+        ("Page 1: HR Executive Overview", prev_dir / "page1_executive_overview.png", 0.45, BLUE),
+        ("Page 2: Workload & Conflict Monitor", prev_dir / "page2_workload_conflict.png", 4.65, AMBER),
+        ("Page 3: 2026 AI Impact & Risk", prev_dir / "page3_ai_recommendations_2026.png", 8.85, GREEN),
+    ]
+    for cap, img_p, lx, col in previews:
+        # Caption badge
+        cap_box = s13.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(lx), Inches(1.56), Inches(4.02), Inches(0.36))
+        cap_box.fill.solid()
+        cap_box.fill.fore_color.rgb = col
+        cap_box.line.fill.background()
+        ctf = cap_box.text_frame
+        ctf.vertical_anchor = MSO_ANCHOR.MIDDLE
+        cp = ctf.paragraphs[0]
+        cp.alignment = PP_ALIGN.CENTER
+        cr = cp.add_run()
+        cr.text = cap
+        cr.font.name = FONT
+        cr.font.size = Pt(11.5)
+        cr.font.bold = True
+        cr.font.color.rgb = WHITE
+
+        # White frame + dashboard preview
+        frame = s13.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(lx), Inches(1.98), Inches(4.02), Inches(3.30))
+        frame.fill.solid()
+        frame.fill.fore_color.rgb = CARD_BG
+        frame.line.color.rgb = BORDER
+        frame.line.width = Pt(1.0)
+        add_image_fit(s13, img_p, lx + 0.04, 2.02, 3.94, 3.22)
 
     add_card(
-        s13, 0.55, 1.62, 3.9, 3.65, "Page 1: Executive Overview",
-        [
-            "KPI Cards: Requests, Approval %, Rejection %, Annual Utilization %, Underutilized %.",
-            "Monthly Demand vs. Rejection dual-axis chart highlighting Cambodia festivals.",
-            "Leave-type donut & department utilization bar chart.",
-        ],
-        accent=BLUE,
-    )
-    add_card(
-        s13, 4.72, 1.62, 3.9, 3.65, "Page 2: Workload & Conflict",
-        [
-            "KPI Cards: Bridge-Day Absence (21.6%), Lift (4.4×), High-Conflict Days.",
-            "The 25% Conflict Cliff column chart with 50% threshold line.",
-            "Month × Weekday Team Absence Heatmap (conditional formatting).",
-        ],
-        accent=AMBER,
-    )
-    add_card(
-        s13, 8.88, 1.62, 3.9, 3.65, "Page 3: 2026 AI Impact",
-        [
-            "Top-18 AI Recommended Dates table per team (Avg Score 80.55, 3.93 off-days/day).",
-            "2026 Conflict Risk Tier stacked bar chart (Low / Medium / High Risk).",
-            "2026 Predicted Suitability Score Month × Weekday heatmap.",
-        ],
-        accent=GREEN,
-    )
-
-    add_card(
-        s13, 0.55, 5.50, 12.23, 1.35, "Star Schema Model (bi/powerbi_exports/)",
+        s13, 0.45, 5.45, 12.42, 1.40, "Star Schema Package (bi/powerbi_exports/ + hr_leave_theme.json + powerbi_queries.pq)",
         [
             "Dimensions: DimDate (1,826 rows)  •  DimTeam (8)  •  DimEmployee (120)  •  DimLeaveType (4)",
-            "Facts: FactLeaveRequests (4,609 + 2026 Risk Scores)  •  FactLeaveBalances (2,208)  •  FactDailyCalendarAndRecommendations (9,864 + Top-18 Flags)",
+            "Facts: FactLeaveRequests (4,609 + 2026 Risk Scores)  •  FactLeaveBalances (2,208)  •  FactDailyCalendarAndRecommendations (9,864 + Top-18 AI Flags)",
         ],
         accent=NAVY, bg=BLUE_SOFT,
     )
